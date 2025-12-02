@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información del Estudiante - Escuela de Matemática</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="Informacion.css">
+</head>
+<body class="info-page">
+    <div class="info-container">
+        <!-- Header -->
+        <div class="info-header">
+            <div class="header-content">
+                <span class="material-icons">school</span>
+                <h1>Escuela Profesional de Matemática, Computación e Informática</h1>
+                <div class="fecha-actual">📅 <span id="fechaHoy"></span></div>
+            </div>
+            <div class="header-buttons">
+                <a href="inicio.html" class="btn-inicio">
+                    <span class="material-icons">home</span>
+                    Inicio
+                </a>
+                <a href="#" class="btn-back" id="btnCerrarSesion">
+                    <span class="material-icons">logout</span>
+                    Cerrar Sesión
+                </a>
+            </div>
+        </div>
+
+        <!-- Perfil del Estudiante -->
+        <div class="profile-section">
+            <!-- Foto del estudiante -->
+            <div class="profile-photo">
+                <img src="imagenes/estudiante.jpg" alt="Foto del estudiante" id="fotoEstudiante">
+                <div class="status-badge">Activo</div>
+            </div>
+
+            <!-- Información Personal -->
+            <div class="profile-info">
+                <div class="info-card personal-card">
+                    <div class="card-header">
+                        <span class="material-icons">person</span>
+                        <h2>Información Personal</h2>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Nombre Completo:</span>
+                            <span class="value" id="nombreCompleto">Cargando...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">DNI:</span>
+                            <span class="value" id="dni">Cargando...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Código:</span>
+                            <span class="value" id="codigoEstudiante">Cargando...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Edad:</span>
+                            <span class="value" id="edad">Cargando...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Fecha de Nacimiento:</span>
+                            <span class="value" id="fechaNacimiento">Cargando...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Lugar de Vivienda:</span>
+                            <span class="value" id="vivienda">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información Académica -->
+                <div class="info-card academic-card">
+                    <div class="card-header">
+                        <span class="material-icons">menu_book</span>
+                        <h2>Información Académica</h2>
+                    </div>
+                    <div class="academic-stats">
+                        <div class="stat-box">
+                            <span class="material-icons">calendar_today</span>
+                            <div class="stat-content">
+                                <span class="stat-label">Año Actual</span>
+                                <span class="stat-value" id="anoActual">Cargando...</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="material-icons">layers</span>
+                            <div class="stat-content">
+                                <span class="stat-label">Ciclo Actual</span>
+                                <span class="stat-value" id="cicloActual">Cargando...</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="material-icons">credit_card</span>
+                            <div class="stat-content">
+                                <span class="stat-label">Créditos</span>
+                                <span class="stat-value" id="creditos">Cargando...</span>
+                            </div>
+                        </div>
+                        <div class="stat-box highlight">
+                            <span class="material-icons">star</span>
+                            <div class="stat-content">
+                                <span class="stat-label">Promedio General</span>
+                                <span class="stat-value" id="promedio">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cursos Actuales -->
+                <div class="info-card courses-card">
+                    <div class="card-header">
+                        <span class="material-icons">subject</span>
+                        <h2>Cursos del Ciclo Actual</h2>
+                    </div>
+                    <div class="courses-list" id="coursesList">
+                        <!-- Los cursos se cargan dinámicamente -->
+                        <div class="loading">Cargando cursos...</div>
+                    </div>
+                    <div class="total-credits">
+                        <span>Total de créditos este ciclo:</span>
+                        <strong id="totalCreditos">Cargando...</strong>
+                    </div>
+                </div>
+
+                <!-- Progreso del Plan de Estudios -->
+                <div class="info-card progress-card">
+                    <div class="card-header">
+                        <span class="material-icons">trending_up</span>
+                        <h2>Progreso del Plan de Estudios</h2>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressText">0% completado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ✅ MOSTRAR FECHA ACTUAL
+        document.getElementById('fechaHoy').textContent = new Date().toLocaleDateString('es-PE', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        // ✅ CARGAR DATOS AL INICIAR
+        window.addEventListener('DOMContentLoaded', function() {
+            const datosEstudiante = JSON.parse(localStorage.getItem('datosEstudiante'));
+            const codigo = localStorage.getItem('codigoEstudiante');
+            
+            // 🔒 VERIFICAR SESIÓN
+            if (!datosEstudiante || !codigo) {
+                alert('❌ No hay sesión activa. Redirigiendo al login...');
+                window.location.href = 'logeo.html';
+                return;
+            }
+
+            // ✅ LLENAR INFORMACIÓN PERSONAL
+            document.getElementById('nombreCompleto').textContent = datosEstudiante.nombre;
+            document.getElementById('dni').textContent = datosEstudiante.dni;
+            document.getElementById('codigoEstudiante').textContent = codigo;
+            document.getElementById('edad').textContent = datosEstudiante.edad;
+            document.getElementById('fechaNacimiento').textContent = datosEstudiante.fechaNacimiento;
+            document.getElementById('vivienda').textContent = datosEstudiante.vivienda;
+
+            // ✅ LLENAR INFORMACIÓN ACADÉMICA (CICLO AUTOMÁTICO)
+            document.getElementById('anoActual').textContent = datosEstudiante.año;
+            document.getElementById('cicloActual').textContent = datosEstudiante.ciclo;
+            document.getElementById('creditos').textContent = datosEstudiante.creditos;
+            document.getElementById('promedio').textContent = datosEstudiante.promedio;
+
+            // ✅ ACTUALIZAR FOTO
+            document.getElementById('fotoEstudiante').src = datosEstudiante.foto;
+            document.getElementById('fotoEstudiante').alt = `Foto de ${datosEstudiante.nombre}`;
+
+            // ✅ CARGAR CURSOS DINÁMICAMENTE
+            cargarCursos(datosEstudiante.cursos);
+
+            // ✅ CALCULAR PROGRESO
+            calcularProgreso(datosEstudiante.creditos);
+        });
+
+        // ✅ FUNCIÓN PARA CARGAR CURSOS
+        function cargarCursos(cursos) {
+            const coursesList = document.getElementById('coursesList');
+            let totalCreditos = 0;
+
+            // Limpiar lista
+            coursesList.innerHTML = '';
+
+            cursos.forEach(curso => {
+                totalCreditos += curso.creditos;
+
+                const courseItem = document.createElement('div');
+                courseItem.className = 'course-item';
+                courseItem.innerHTML = `
+                    <div class="course-info">
+                        <span class="course-name">${curso.nombre}</span>
+                        <span class="course-code">${curso.codigo}</span>
+                    </div>
+                    <div class="course-credits">
+                        <span class="material-icons">bookmark</span>
+                        <span>${curso.creditos} créditos</span>
+                    </div>
+                `;
+                coursesList.appendChild(courseItem);
+            });
+
+            // Actualizar total
+            document.getElementById('totalCreditos').textContent = `${totalCreditos} créditos`;
+        }
+
+        // ✅ FUNCIÓN PARA CALCULAR PROGRESO
+        function calcularProgreso(creditosText) {
+            const [creditosAprobados] = creditosText.split(' / ');
+            const porcentaje = (creditosAprobados / 211 * 100).toFixed(1);
+            
+            document.getElementById('progressFill').style.width = `${porcentaje}%`;
+            document.getElementById('progressText').textContent = `${porcentaje}% completado (${creditosText})`;
+        }
+
+        // ✅ CERRAR SESIÓN
+        document.getElementById('btnCerrarSesion').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (confirm('¿Estás seguro de cerrar sesión?')) {
+                localStorage.removeItem('codigoEstudiante');
+                localStorage.removeItem('datosEstudiante');
+                alert('✅ Sesión cerrada exitosamente');
+                window.location.href = 'inicio.html';
+            }
+        });
+
+        // ✅ MANEJO DE ERRORES
+        window.addEventListener('error', function() {
+            alert('❌ Error al cargar la página. Redirigiendo al login...');
+            window.location.href = 'logeo.html';
+        });
+    </script>
+</body>
+</html>

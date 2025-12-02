@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEMC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Iconos -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+
+<!-- MODAL 1 -->
+<div class="modal fade modal-brillo" id="modalResultado1" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content fondo-transparente">
+      <img src="Admision/cepu1-2026_page-0001.jpg" class="img-fluid rounded">
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2 -->
+<div class="modal fade modal-brillo" id="modalResultado2" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content fondo-transparente">
+      <img src="Admision/cepu2-2026_page-0001.jpg" class="img-fluid rounded">
+    </div>
+  </div>
+</div>
+
+
+
+<body>
+
+<header id="menumaci"></header>
+
+<script>
+  fetch("menu.html")
+    .then(r => r.text())
+    .then(html => document.getElementById("menumaci").innerHTML = html);
+</script>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- MENÚ IZQUIERDO -->
+    <div class="col-md-3 bg-light sidebar p-3">
+      <h5 class="fw-bold mb-3">Admisión EMCI</h5>
+
+      <div class="list-group">
+        <a href="#temario" class="list-group-item list-group-item-action">Temario</a>
+        <a href="#plan" class="list-group-item list-group-item-action">Plan de Estudios</a>
+        <a href="#reglamento" class="list-group-item list-group-item-action">Reglamento</a>
+        <a href="#resultados" class="list-group-item list-group-item-action">Resultados</a>
+      </div>
+    </div>
+
+    <!-- VISOR DERECHA -->
+    <div class="col-md-9 visor p-4" 
+         data-bs-spy="scroll" 
+         data-bs-target=".list-group" 
+         tabindex="0">
+
+      <!-- TEMARIO -->
+      <h4 id="temario">📘 Temario del Examen de Admisión</h4>
+      <p class="text-secondary">Documento oficial con los contenidos evaluados.</p>
+      <iframe src="Admision/temario.pdf"></iframe>
+
+      <!-- PLAN DE ESTUDIOS -->
+      <h4 id="plan">📚 Plan de Estudios</h4>
+      <p class="text-secondary">Malla curricular oficial de MACI.</p>
+      <iframe src="Admision/PlanMACI.pdf"></iframe>
+
+      <!-- REGLAMENTO -->
+      <h4 id="reglamento">📄 Reglamento de Admisión</h4>
+      <p class="text-secondary">Normas y lineamientos del proceso.</p>
+      <iframe src="Admision/reglamento-2025-2.pdf"></iframe>
+
+      <!-- RESULTADOS -->
+      <h4 id="resultados" class="mt-5">🏆 Resultados</h4>
+<p class="text-secondary">Haz clic para ver los resultados oficiales.</p>
+
+<a href="https://admision.unjbg.edu.pe/resultados" 
+   class="btn btn-success btn-lg mb-4">
+  Ver Todos los resultados
+</a>
+
+<!-- CARDS DE RESULTADOS -->
+<div class="container my-4">
+  <div class="row g-4 justify-content-center">
+
+    <!-- CARD 1 -->
+    <div class="col-12 col-md-6 col-lg-5">
+      <div class="card shadow-lg h-100">
+        <img src="Admision/cepu1-2026_page-0001.jpg" 
+             class="card-img-top resultado-a4 abrir-modal" 
+             data-bs-toggle="modal" 
+             data-bs-target="#modalResultado1">
+        <div class="card-body text-center">
+          <h5 class="card-title">Resultados – CEPU I 2026</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="col-12 col-md-6 col-lg-5">
+      <div class="card shadow-lg h-100">
+        <img src="Admision/cepu2-2026_page-0001.jpg" 
+             class="card-img-top resultado-a4 abrir-modal"
+             data-bs-toggle="modal" 
+             data-bs-target="#modalResultado2">
+        <div class="card-body text-center">
+          <h5 class="card-title">Resultados – CEPU II 2026</h5>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

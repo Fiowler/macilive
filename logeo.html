@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Escuela de Matemática</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="estilosL.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <span class="material-icons login-icon">account_circle</span>
+                <h1>Bienvenido</h1>
+                <p>Escuela Profesional de Educación Matemática, Computación e Informática</p>
+                <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                    📅 <span id="fechaActual"></span>
+                </div>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="nombre">
+                        <span class="material-icons">person</span>
+                        Nombre Completo
+                    </label>
+                    <input 
+                        type="text" 
+                        id="nombre" 
+                        name="nombre" 
+                        placeholder="Ej: Cristian Anderson Vargas Maquera"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="codigo">
+                        <span class="material-icons">badge</span>
+                        Código de Estudiante
+                    </label>
+                    <input 
+                        type="text" 
+                        id="codigo" 
+                        name="codigo" 
+                        placeholder="Ej: 2021-115044"
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <span class="material-icons">login</span>
+                    Ingresar
+                </button>
+                
+                <div class="login-footer">
+                    <a href="index.html" class="back-link">
+                        <span class="material-icons">arrow_back</span>
+                        Volver al inicio
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ✅ MOSTRAR FECHA ACTUAL
+        document.getElementById('fechaActual').textContent = 
+            new Date().toLocaleDateString('es-PE', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+        // ✅ VERIFICAR SESIÓN ACTIVA AL CARGAR
+        window.addEventListener('DOMContentLoaded', function() {
+            const datosEstudiante = localStorage.getItem('datosEstudiante');
+            if (datosEstudiante) {
+                window.location.href = 'Informacion.html';
+                return;
+            }
+        });
+
+        // ================================
+        // 🧠 FUNCIÓN AUTOMÁTICA PERFECTA: 2 CICLOS POR AÑO
+        // ================================
+        function calcularCicloActual(codigo) {
+            const hoy = new Date();
+            const mes = hoy.getMonth() + 1; // 1-12
+            const ingreso = parseInt(codigo.substring(0, 4)); // 2021, 2022...
+            const añosCompletos = 2025 - ingreso; // 4, 3, 2, 1, 0
+            
+            let semestre = (mes >= 8) ? 2 : 1; // AGO-DIC = 2, MAR-JUL = 1
+            
+            // ✅ FÓRMULA PERFECTA: (Años Completos × 2) + Semestre Actual
+            const cicloTotal = (añosCompletos * 2) + semestre;
+            
+            const mesesTexto = (semestre === 1) ? '(MAR-JUL)' : '(AGO-DIC)';
+            return `${cicloTotal}° Ciclo ${mesesTexto}`;
+        }
+
+        // ================================
+        // ✅ BASE DE DATOS COMPLETA - SIN CICLOS FIJOS
+        // ================================
+        const estudiantes = {
+            // ================================
+            // ESTUDIANTES 2021 - 5to Año (20 créditos)
+            // ================================
+            '2021-115044': {
+                nombre: 'Cristian Anderson Vargas Maquera', dni: '77663624', edad: '23 años', 
+                fechaNacimiento: '12 de Abril de 2002', vivienda: 'Tacna, Perú', 
+                año: '5to Año', creditos: '178 / 211', promedio: '15.8', 
+                foto: 'imagenes/cristian.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional Intensiva', codigo: '15.10552', creditos: 5 },
+                    { nombre: 'Seminario de Tesis II', codigo: '15.10553', creditos: 5 },
+                    { nombre: 'Variable Compleja', codigo: '15.10554', creditos: 5 },
+                    { nombre: 'Electivo Computación', codigo: '15.10555', creditos: 5 }
+                ]
+            },
+            '2021-115062': {
+                nombre: 'Alvaro de Jesús Gutierrez Jiménez', dni: '71215734', edad: '23 años', 
+                fechaNacimiento: '08 de Junio de 2002', vivienda: 'Tacna, Perú', 
+                año: '5to Año', creditos: '175 / 211', promedio: '16.2', 
+                foto: 'imagenes/alvaro.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional Intensiva', codigo: '15.10552', creditos: 5 },
+                    { nombre: 'Seminario de Tesis II', codigo: '15.10553', creditos: 5 },
+                    { nombre: 'Variable Compleja', codigo: '15.10554', creditos: 5 },
+                    { nombre: 'Electivo Computación', codigo: '15.10555', creditos: 5 }
+                ]
+            },
+            '2021-115042': {
+                nombre: 'Franco Rodrigo Roque Cárdenas', dni: '72752119', edad: '23 años', 
+                fechaNacimiento: '15 de Marzo de 2002', vivienda: 'Tacna, Perú', 
+                año: '5to Año', creditos: '180 / 211', promedio: '16.8', 
+                foto: 'imagenes/franco.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional Intensiva', codigo: '15.10552', creditos: 5 },
+                    { nombre: 'Seminario de Tesis II', codigo: '15.10553', creditos: 5 },
+                    { nombre: 'Variable Compleja', codigo: '15.10554', creditos: 5 },
+                    { nombre: 'Electivo Computación', codigo: '15.10555', creditos: 5 }
+                ]
+            },
+            '2021-115052': {
+                nombre: 'Edgar Fernando Arqque Quispe', dni: '71242513', edad: '23 años', 
+                fechaNacimiento: '20 de Septiembre de 2002', vivienda: 'Tacna, Perú', 
+                año: '5to Año', creditos: '176 / 211', promedio: '15.5', 
+                foto: 'imagenes/edgar.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional Intensiva', codigo: '15.10552', creditos: 5 },
+                    { nombre: 'Seminario de Tesis II', codigo: '15.10553', creditos: 5 },
+                    { nombre: 'Variable Compleja', codigo: '15.10554', creditos: 5 },
+                    { nombre: 'Electivo Computación', codigo: '15.10555', creditos: 5 }
+                ]
+            },
+
+            // ================================
+            // ESTUDIANTES 2022 - 4to Año (22 créditos)
+            // ================================
+            '2022-115025': {
+                nombre: 'Rody Salvador Vilca Mamani', dni: '76160925', edad: '22 años', 
+                fechaNacimiento: '10 de Enero de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '142 / 211', promedio: '16.1', 
+                foto: 'imagenes/rody.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+             '2022-115040': {
+                nombre: 'Alex Joel Lima Atencio', dni: '76610434', edad: '22 años', 
+                fechaNacimiento: '25 de Agosto de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '142 / 211', promedio: '16.1', 
+                foto: 'imagenes/alex1.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+            '2022-115024': {
+                nombre: 'Cristhian Paul Ticona Quispe', dni: '74322252', edad: '22 años', 
+                fechaNacimiento: '25 de Febrero de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '138 / 211', promedio: '15.7', 
+                foto: 'imagenes/cristhian.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+            '2022-115004': {
+                nombre: 'Jhon André Contreras Arcaya', dni: '70657802', edad: '22 años', 
+                fechaNacimiento: '14 de Agosto de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '145 / 211', promedio: '16.4', 
+                foto: 'imagenes/jhon.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+            '2022-115019': {
+                nombre: 'Henry Esnayders Alave Apaza', dni: '71547386', edad: '22 años', 
+                fechaNacimiento: '30 de Mayo de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '140 / 211', promedio: '15.9', 
+                foto: 'imagenes/henry.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+            '2022-115032': {
+                nombre: 'Crhistian David Chani Turpo', dni: '73899349', edad: '22 años', 
+                fechaNacimiento: '18 de Julio de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '143 / 211', promedio: '16.3', 
+                foto: 'imagenes/crhistian.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+            '2022-115010': {
+                nombre: 'Jhair Samuel Calizaya Chambi', dni: '71984193', edad: '22 años', 
+                fechaNacimiento: '05 de Noviembre de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '139 / 211', promedio: '15.6', 
+                foto: 'imagenes/jhair.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+            '2022-115042': {
+                nombre: 'Vicente Bruno Mamani Zapana', dni: '71399449', edad: '22 años', 
+                fechaNacimiento: '22 de Abril de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '141 / 211', promedio: '16.0', 
+                foto: 'imagenes/vicente.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+            '2022-115015': {
+                nombre: 'Gian Carlos Mamani Merma', dni: '72450428', edad: '22 años', 
+                fechaNacimiento: '16 de Diciembre de 2003', vivienda: 'Tacna, Perú', 
+                año: '4to Año', creditos: '144 / 211', promedio: '16.5', 
+                foto: 'imagenes/gian.jpeg',
+                cursos: [
+                    { nombre: 'Práctica Pre Profesional de Observación', codigo: '15.08540', creditos: 2 },
+                    { nombre: 'Instrumentos de Investigación', codigo: '15.08541', creditos: 5 },
+                    { nombre: 'Álgebra Lineal', codigo: '15.08542', creditos: 5 },
+                    { nombre: 'Geometría Diferencial', codigo: '15.08543', creditos: 5 },
+                    { nombre: 'Diseño de Páginas Web y Portales', codigo: '15.08544', creditos: 5 }
+                ]
+            },
+
+            // ================================
+            // ESTUDIANTES 2023 - 3er Año (21 créditos)
+            // ================================
+            '2023-115005': {
+                nombre: 'Magdiel Jazmin Ccallo Yllachura', dni: '75449407', edad: '21 años', 
+                fechaNacimiento: '22 de Julio de 2004', vivienda: 'Arequipa, Perú', 
+                año: '3er Año', creditos: '88 / 211', promedio: '17.2', 
+                foto: 'imagenes/magdiel.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115006': {
+                nombre: 'Marcelo Sebastian Palermo Chipana Gutierrez', dni: '73806907', edad: '21 años', 
+                fechaNacimiento: '10 de Marzo de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '90 / 211', promedio: '16.8', 
+                foto: 'imagenes/marcelo.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115023': {
+                nombre: 'Jhon Henry Pacohuanaco Vilca', dni: '75393494', edad: '21 años', 
+                fechaNacimiento: '28 de Agosto de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '86 / 211', promedio: '15.9', 
+                foto: 'imagenes/jhonh.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115018': {
+                nombre: 'Derly Mario Leon Castro', dni: '75335322', edad: '21 años', 
+                fechaNacimiento: '14 de Junio de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '89 / 211', promedio: '16.3', 
+                foto: 'imagenes/derly.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115003': {
+                nombre: 'Fabrizio Frey Carrasco Chura', dni: '72212408', edad: '21 años', 
+                fechaNacimiento: '19 de Septiembre de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '91 / 211', promedio: '17.0', 
+                foto: 'imagenes/fabrizio.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115009': {
+                nombre: 'Eduardo Condori Chambilla', dni: '71533266', edad: '21 años', 
+                fechaNacimiento: '07 de Noviembre de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '87 / 211', promedio: '16.1', 
+                foto: 'imagenes/eduardo.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115004': {
+                nombre: 'Ericka Jackelin Ccallo Quispe', dni: '74908901', edad: '21 años', 
+                fechaNacimiento: '12 de Enero de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '92 / 211', promedio: '17.5', 
+                foto: 'imagenes/ericka.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115022': {
+                nombre: 'Pablo Cesar Ninaja Condori', dni: '72371389', edad: '21 años', 
+                fechaNacimiento: '26 de Abril de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '85 / 211', promedio: '15.7', 
+                foto: 'imagenes/pablo.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+            '2023-115010': {
+                nombre: 'Yael Abran Raymundo Condori Laurente', dni: '75432940', edad: '21 años', 
+                fechaNacimiento: '03 de Febrero de 2004', vivienda: 'Tacna, Perú', 
+                año: '3er Año', creditos: '88 / 211', promedio: '16.4', 
+                foto: 'imagenes/yael.jpeg',
+                cursos: [
+                    { nombre: 'Medios y Materiales Educativos', codigo: '15.06530', creditos: 3 },
+                    { nombre: 'Taller de TIC para Matemática', codigo: '15.06531', creditos: 5 },
+                    { nombre: 'Legislación Educativa', codigo: '15.06532', creditos: 3 },
+                    { nombre: 'Cálculo IV', codigo: '15.06533', creditos: 5 },
+                    { nombre: 'Programación Visual I', codigo: '15.06534', creditos: 5 }
+                ]
+            },
+
+            // ================================
+            // ESTUDIANTE 2024 - 2do Año (21 créditos)
+            // ================================
+            '2024-115007': {
+                nombre: 'Pedro Junior Maron Cutipa', dni: '60904090', edad: '20 años', 
+                fechaNacimiento: '11 de Mayo de 2005', vivienda: 'Tacna, Perú', 
+                año: '2do Año', creditos: '32 / 211', promedio: '15.8', 
+                foto: 'imagenes/pedro.jpeg',
+                cursos: [
+                    { nombre: 'Didáctica de la Matemática', codigo: '15.04520', creditos: 4 },
+                    { nombre: 'Teoría de la Educación', codigo: '15.04521', creditos: 3 },
+                    { nombre: 'Probabilidad y Estadística Descriptiva', codigo: '15.04522', creditos: 4 },
+                    { nombre: 'Cálculo II', codigo: '15.04523', creditos: 5 },
+                    { nombre: 'Base de Datos I', codigo: '15.04524', creditos: 5 }
+                ]
+            },
+
+            // ================================
+            // ESTUDIANTE 2025 - 1er Año (22 créditos)
+            // ================================
+            '2025-115027': {
+                nombre: 'Alex Gustavo Flores Ccallo', dni: '74536279', edad: '19 años', 
+                fechaNacimiento: '08 de Octubre de 2005', vivienda: 'Tacna, Perú', 
+                año: '1er Año', creditos: '0 / 211', promedio: '0.0', 
+                foto: 'imagenes/alex.jpeg',
+                cursos: [
+                    { nombre: 'Ecología y Ambiente', codigo: '15.02508', creditos: 3 },
+                    { nombre: 'Realidad Nacional e Internacional', codigo: '15.02509', creditos: 3 },
+                    { nombre: 'Filosofía, Ética y Sociedad', codigo: '15.02510', creditos: 3 },
+                    { nombre: 'Oratoria y Argumentación', codigo: '15.02511', creditos: 3 },
+                    { nombre: 'Introducción a la Administración', codigo: '15.02512', creditos: 2 },
+                    { nombre: 'Geometría Analítica', codigo: '15.02513', creditos: 4 },
+                    { nombre: 'Lógica, Conjunto y Funciones', codigo: '15.02514', creditos: 4 }
+                ]
+            }
+        };
+
+        // ✅ VALIDACIÓN MEJORADA DEL FORMULARIO
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value.trim();
+            const codigo = document.getElementById('codigo').value.trim();
+            
+            // Validar campos vacíos
+            if (!nombre || !codigo) {
+                alert('❌ Por favor, completa todos los campos');
+                return;
+            }
+            
+            // Verificar si el código existe
+            if (!estudiantes[codigo]) {
+                alert('❌ Código de estudiante no encontrado. Verifica: ' + codigo);
+                document.getElementById('codigo').focus();
+                return;
+            }
+            
+            // Verificar que el nombre coincida EXACTAMENTE
+            const nombreRegistrado = estudiantes[codigo].nombre;
+            if (nombre !== nombreRegistrado) {
+                alert(`❌ El nombre no coincide.\n\nRegistrado: ${nombreRegistrado}\nIngresado: ${nombre}`);
+                document.getElementById('nombre').focus();
+                return;
+            }
+            
+            // ✅ CALCULAR CICLO AUTOMÁTICO
+            const cicloActual = calcularCicloActual(codigo);
+            
+            // ✅ LOGIN EXITOSO CON CICLO AUTOMÁTICO
+            const datosLogin = { ...estudiantes[codigo], ciclo: cicloActual };
+            localStorage.setItem('codigoEstudiante', codigo);
+            localStorage.setItem('datosEstudiante', JSON.stringify(datosLogin));
+            
+            alert(`✅ ¡Bienvenido ${nombreRegistrado}!\n${estudiantes[codigo].año} - ${cicloActual}`);
+            window.location.href = 'Informacion.html';
+        });
+
+        // ✅ AUTOCOMPLETAR NOMBRE AL ESCRIBIR CÓDIGO
+        document.getElementById('codigo').addEventListener('input', function() {
+            const codigo = this.value.trim();
+            if (codigo && estudiantes[codigo]) {
+                document.getElementById('nombre').value = estudiantes[codigo].nombre;
+            }
+        });
+    </script>
+</body>
+</html>

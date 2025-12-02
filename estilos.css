@@ -1,0 +1,509 @@
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: white;
+}
+
+
+#menu-toggle {
+    display: none;
+}
+
+.navbar-brand {
+  white-space: normal !important;
+  line-height: 1.2;
+}
+
+.navbar-toggler {
+  border-color: white !important;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1); /* convierte el ícono a blanco */
+}
+
+.hero {
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.hero-img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: brightness(60%);
+}
+
+
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.5);
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 576px) {
+  .hero-content h1 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+  }
+
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding: 40px 20px;
+  }
+
+  iframe {
+    height: 400px;
+  }
+
+  .sidebar {
+    display: none; /* si quieres ocultar el menú lateral en celulares */
+  }
+}
+
+
+
+/* NAVBAR */
+.navbar {
+  background-color: #0d47a1 !important; /* azul fuerte */
+}
+
+.navbar .nav-link, 
+.navbar .navbar-brand,
+.navbar .material-icons {
+  color: white !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .dropdown-item:hover {
+  color: #bbdefb !important; /* azul claro */
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+  background-color: #eaeaea;
+}
+
+.dropdown-item {
+  color: rgb(11, 80, 255) !important;
+}
+
+.dropdown-item:hover {
+  background-color: #67707b; /* azul intermedio */
+}
+
+/* OFFCANVAS */
+.offcanvas {
+  background-color: #0d47a1; /* fondo azul */
+  color: white;
+}
+
+.offcanvas .list-group-item {
+  background-color: transparent;
+  color: white;
+  border: none;
+}
+
+.offcanvas .list-group-item:hover {
+  background-color: #1565c0;
+}
+
+/* iconos dentro del menú */
+.list-group-item .material-icons {
+  color: #bbdefb;
+}
+
+
+/* Responsivo */
+.asesor-boton {
+  width: 90px;
+}
+
+@media (max-width: 992px) {
+  .asesor-boton { width: 75px; }
+}
+
+@media (max-width: 576px) {
+  .asesor-boton { width: 60px; }
+}
+
+/* Animación de entrada */
+#asesorWidget {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Mensaje oculto inicialmente */
+.mensaje-asesor {
+  display: none;
+  border-radius: 15px;
+  max-width: 240px;
+}
+
+
+/* LaboatorioComputo */
+.video iframe {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+    }
+    .encargado-img {
+      border-radius: 12px;
+    }
+
+/* Padrón */
+ .sidebar {
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+    .visor {
+      max-height: 100vh;
+      overflow-y: auto;
+      background: #f3f3f3;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .visor img {
+      width: 100%;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+/* Admisión */
+    .pdf-card iframe {
+      width: 100%;
+      height: px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    iframe {
+      width: 100%;
+      height: 800px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+
+    .resultado-a4 {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #f3f3f3;
+}
+
+    /* ESPACIADO GENERAL */
+    .visor h4 {
+      margin-top: 40px;
+      font-weight: bold;
+    }
+
+    /* Sidebar igual al estilo padrón */
+    .sidebar {
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      border-right: 2px solid #eee;
+    }
+
+    @media(max-width: 768px){
+      .sidebar{
+        height: auto;
+        position: relative;
+      }
+      iframe{
+        height: 450px;
+      }
+    }
+
+
+/* Botón flotante menú */
+.fab-menu {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  z-index: 3000;
+  background-color: #0d6efd;
+  color: white;
+}
+.fab-menu:hover {
+  transform: scale(1.1);
+  transition: 0.2s;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform .2s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+
+/*plan  curricular */
+
+.plan-estudios {
+  color: #222;
+  line-height: 1.5;
+}
+
+.plan-estudios h1, 
+.plan-estudios h2 {
+  text-align: center;
+  color: #004080;
+  margin-bottom: 10px;
+}
+
+.semestre {
+  margin-top: 40px;
+  background: #f9f9f9;
+  padding: 20px 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.semestre h3 {
+  color: #007bff;
+  border-left: 5px solid #007bff;
+  padding-left: 10px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+
+th {
+  background: #007bff;
+  color: white;
+  text-align: left;
+  padding: 10px;
+  font-weight: bold;
+  font-size: 14px;
+  border-bottom: 2px solid #0056b3;
+}
+
+td {
+  padding: 9px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+/* Fila alternada */
+tr:nth-child(even) {
+  background: #f2f6ff;
+}
+
+/* ======== Fila de prerequisito ======== */
+.prereq {
+  background: #e8f0fe;
+  color: #003366;
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* ======== Totales ======== */
+.totales-row {
+  background: #e0ebff;
+  font-weight: bold;
+  color: #003366;
+}
+
+.totales-row td {
+  border-top: 2px solid #007bff;
+}
+
+@media (max-width: 768px) {
+ 
+  .semestre {
+    padding: 12px;
+  }
+
+  table, th, td {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 6px;
+  }
+
+  .semestre h3 {
+    font-size: 1em;
+  }
+
+  .plan-estudios h1, .plan-estudios h2 {
+    font-size: 1.3em;
+  }
+
+  /* Permitir desplazamiento horizontal si la tabla es muy ancha */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  th, td {
+    font-size: 11px;
+    padding: 5px;
+  }
+
+  .semestre {
+    padding: 10px;
+  }
+
+  .plan-estudios h1 {
+    font-size: 1.2em;
+  }
+}
+
+
+#imagenAmpliada {
+    transition: transform 0.2s ease;
+    cursor: zoom-in;
+}
+
+.zoomable {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.zoomable:hover {
+    transform: scale(1.03);
+}
+
+  .zoom-container {
+    position: relative;
+    overflow: hidden;
+    height: 80vh;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zoom-img {
+    cursor: pointer;
+    transition: transform 0.1s ease-out;
+    user-select: none;
+  }
+
+  .zoom-img.mover {
+    cursor: grab;
+  }
+  .zoom-img:active {
+    cursor: grabbing;
+  }
+
+
+  .viewer-backdrop {
+    background: rgba(0, 0, 0, 0.95);
+  }
+
+  .viewer-container {
+    position: relative;
+    overflow: hidden;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .viewer-img {
+    max-width: 90%;
+    max-height: 90%;
+    cursor: grab;
+    transition: transform 0.25s ease;
+    user-select: none;
+  }
+
+  /* Botones estilo Google Fotos */
+  .viewer-controls {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    gap: 15px;
+    z-index: 20;
+  }
+
+  .viewer-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    font-size: 22px;
+    color: white;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+  }
+
+  .viewer-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }

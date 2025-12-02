@@ -1,0 +1,167 @@
+
+<nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary sticky-top">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <span class="material-icons me-2">text_snippet</span>
+      Escuela profesional de Educación matemática, computación e informática
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">
+            <span class="material-icons me-1">home</span>Inicio
+          </a>
+        </li>
+
+        <!-- NOSOTROS -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <span class="material-icons me-1">text_snippet</span>Nosotros
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="presentacion.html">Presentación</a></li>
+            <li><a class="dropdown-item" href="organizacion.html">Organización</a></li>
+            <li><a class="dropdown-item" href="multimedia.html">Multimedia</a></li>
+            <li><a class="dropdown-item" href="reseña.html">Reseña histórica</a></li>
+          </ul>
+        </li>
+
+            <!-- PERSONAL -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <span class="material-icons me-1">text_snippet</span>Personal
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="docentes.html#docentes">Docentes</a></li>
+            <li><a class="dropdown-item" href="docentes.html#comisionpracticas">Comisión de Prácticas</a></li>
+            <li><a class="dropdown-item" href="docentes.html#administrativos">Administrativos</a></li>
+          </ul>
+        </li>
+
+        <!-- INFRAESTRUCTURA -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <span class="material-icons me-1">grid_view</span>Infraestructura
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="aulas.html">Aulas</a></li>
+            <li><a class="dropdown-item" href="labcomputo.html">Lab. Cómputo</a></li>
+            <li><a class="dropdown-item" href="area_administrativa.html">Área Administrativa</a></li>
+          </ul>
+        </li>
+
+
+        <!-- PLAN CURRICULAR -->
+        <li class="nav-item">
+          <a class="nav-link" href="plancurricular.html">
+            <span class="material-icons me-1">smart_display</span>Plan curricular
+          </a>
+        </li>
+
+        <!-- ADMISION -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="admision.html" role="button" data-bs-toggle="dropdown">
+            <span class="material-icons me-1">text_snippet</span>Admisión
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="admision.html#temario">Temario</a></li>
+            <li><a class="dropdown-item" href="admision.html#plan">Plan de estudios</a></li>
+            <li><a class="dropdown-item" href="https://admision.unjbg.edu.pe/resultados">Resultados</a></li>
+            <li><a class="dropdown-item" href="admision.html#reglamento">Reglamentos</a></li>
+          </ul>
+        </li>
+
+        <!-- PADRON -->
+        <li class="nav-item">
+          <a class="nav-link" href="Padron.html">
+            <span class="material-icons me-1">group</span>Padrón
+          </a>
+        </li>
+
+        <!-- INGRESAR -->
+        <li class="nav-item">
+          <a class="nav-link" href="logeo.html">
+            <span class="material-icons me-1">contact_mail</span>Ingresar
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- OFFCANVAS MENU -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="menuOffcanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Menú</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <ul class="list-group">
+
+      <a class="list-group-item list-group-item-action" href="index.html">Inicio</a>
+
+      <!-- Nosotros -->
+      <a class="list-group-item list-group-item-action" data-bs-toggle="collapse" href="#subNosotros">
+        Nosotros
+      </a>
+      <div class="collapse" id="subNosotros">
+        <a class="list-group-item ps-4" href="presentacion.html">Presentación</a>
+        <a class="list-group-item ps-4" href="organizacion.html">Organización</a>
+        <a class="list-group-item ps-4" href="multimedia.html">Multimedia</a>
+        <a class="list-group-item ps-4" href="reseña.html">Reseña histórica</a>
+      </div>
+
+      <!-- Personal -->
+      <a class="list-group-item list-group-item-action" data-bs-toggle="collapse" href="#subPersonal">
+        Personal
+      </a>
+      <div class="collapse" id="subPersonal">
+        <a class="list-group-item ps-4" href="docentes.html#docentes">Docentes</a>
+        <a class="list-group-item ps-4" href="docentes.html#comisionpracticas">Comisión de prácticas</a>
+        <a class="list-group-item ps-4" href="docentes.html#administrativos">Administrativos</a>
+      </div>
+
+      <!-- Infraestructura -->
+      <a class="list-group-item list-group-item-action" data-bs-toggle="collapse" href="#subInfra">
+        Infraestructura
+      </a>
+      <div class="collapse" id="subInfra">
+        <a class="list-group-item ps-4" href="aulas.html">Aulas</a>
+        <a class="list-group-item ps-4" href="labcomputo.html">Lab. Cómputo</a>
+        <a class="list-group-item ps-4" href="area_administrativa.html">Área administrativa</a>
+      </div>
+
+      <a class="list-group-item" href="plancurricular.html">Plan curricular</a>
+
+      <!-- Admisión -->
+      <a class="list-group-item list-group-item-action" data-bs-toggle="collapse" href="#subAdmision">
+        Admisión
+      </a>
+      <div class="collapse" id="subAdmision">
+        <a class="list-group-item ps-4" href="admision.html#temario">Temario</a>
+        <a class="list-group-item ps-4" href="admision.html#plan">Plan de estudios</a>
+        <a class="list-group-item ps-4" href="https://admision.unjbg.edu.pe/resultados" target="_blank">Resultados</a>
+        <a class="list-group-item ps-4" href="admision.html#reglamento">Reglamentos</a>
+      </div>
+
+      <a class="list-group-item" href="Padron.html">Padrón</a>
+      <a class="list-group-item" href="logeo.html">Ingresar</a>
+
+    </ul>
+  </div>
+</div>
+
+<button class="btn btn-primary rounded-circle shadow-lg fab-menu"
+        data-bs-toggle="offcanvas" data-bs-target="#menuOffcanvas">
+  <span class="material-icons">menu</span>
+</button>
+

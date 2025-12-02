@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEMC</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Iconos -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header id="menumaci"></header>
+
+<script>
+  fetch("menu.html")
+    .then(r => r.text())
+    .then(html => document.getElementById("menumaci").innerHTML = html);
+</script>
+
+<div class="container-fluid">
+  <div class="row">
+
+<!-- MENÚ IZQUIERDO -->
+<div class="col-md-3 bg-light sidebar p-3">
+  <h5 class="fw-bold mb-3">PERSONAL EEMC</h5>
+
+  <div class="list-group" id="menuinterno">
+    <a href="#docentes" class="list-group-item list-group-item-action">Docentes</a>
+    <a href="#comisionpracticas" class="list-group-item list-group-item-action">Comisión de Prácticas</a>
+    <a href="#administrativos" class="list-group-item list-group-item-action">Administrativos</a>
+  </div>
+</div>
+
+<!-- VISOR DERECHA -->
+<div class="col-md-9 visor p-4"
+     data-bs-spy="scroll"
+     data-bs-target="#menuinterno"
+     data-bs-offset="0"
+     tabindex="0">
+
+<!-- ===================== DOCENTES ===================== -->
+<h4 id="docentes" class="mt-4">👨‍🏫 Docentes</h4>
+<p class="text-secondary">Listado oficial de docentes de la Escuela Profesional.</p>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+
+  <!-- DOCTOR: Pascual Puma -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente10.jpg" class="card-img-top rounded-3" alt="Pascual Puma">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Pascual Puma</h5>
+        <p class="text-muted">Doctor</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCTOR: Gilberto Platero -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente7.jpg" class="card-img-top rounded-3" alt="Gilberto Platero">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Gilberto Platero</h5>
+        <p class="text-muted">Doctor</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCTOR: Huayta Centeno -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente9.jpg" class="card-img-top rounded-3" alt="Huayta Centeno">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Huayta Centeno</h5>
+        <p class="text-muted">Doctor</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Evelyn Pablo -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente2.jpg" class="card-img-top rounded-3" alt="Evelyn Pablo">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Evelyn Pablo</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Gladis Benitez -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente8.jpg" class="card-img-top rounded-3" alt="Gladis Benitez">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Gladis Benitez</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Teodoro Yupa -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente3.jpg" class="card-img-top rounded-3" alt="Teodoro Yupa">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Teodoro Yupa Mamani</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Kilber Chusi -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente4.jpg" class="card-img-top rounded-3" alt="Kilber Chusi">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Kilber Chusi</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Jimmy Paz -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente5.jpg" class="card-img-top rounded-3" alt="Jimmy Paz">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Jimmy Paz</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Luz Delia Quispe -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente6.jpg" class="card-img-top rounded-3" alt="Luz Delia Quispe">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Luz Delia Quispe</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Luis Catachura -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente1.jpg" class="card-img-top rounded-3" alt="Luis Catachura Ramírez">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Luis Catachura Ramírez</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Sugey -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente8.jpg" class="card-img-top rounded-3" alt="Sugey">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Sugey</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Susana -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente8.jpg" class="card-img-top rounded-3" alt="Susana">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Susana</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Edgar Choque -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente8.jpg" class="card-img-top rounded-3" alt="Edgar Choque">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Edgar Choque</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGISTER: Lorenzo Calisaya -->
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="imagenes/docentes/docente8.jpg" class="card-img-top rounded-3" alt="Lorenzo Calisaya">
+      <div class="card-body text-center">
+        <h5 class="card-title m-0">Lorenzo Calisaya</h5>
+        <p class="text-muted">Magíster</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMISIÓN DE PRÁCTICAS ===================== -->
+<h4 id="comisionpracticas" class="mt-5"></h4>
+<p class="text-secondary mb-4"></p>
+
+<div class="text-center mb-4">
+  <span class="fw-bold fs-5 d-inline-block px-4 py-2 rounded-3"
+        style="background:#f1f3f5;">
+    COMISIÓN DE PRÁCTICAS PREPROFESIONALES
+  </span>
+</div>
+
+<div class="row justify-content-center g-4 mb-4">
+
+  <!-- ENCARGADO 1 -->
+  <div class="col-12 col-sm-6 col-md-4">
+    <div class="card h-100 text-center shadow-sm border-0">
+      <img src="imagenes/encargado (2).PNG" class="card-img-top p-3 rounded-4" alt="Magíster Lorenzo Calisaya">
+      <div class="card-body">
+        <h5 class="card-title mb-1">Magíster Lorenzo Calisaya</h5>
+        <p class="text-muted mb-0">Miembro de la Comisión</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCARGADO 2 -->
+  <div class="col-12 col-sm-6 col-md-4">
+    <div class="card h-100 text-center shadow-sm border-0">
+      <img src="imagenes/encargado (1).png" class="card-img-top p-3 rounded-4" alt="Magíster Edgard Choque">
+      <div class="card-body">
+        <h5 class="card-title mb-1">Magíster Edgard Choque</h5>
+        <p class="text-muted mb-0">Miembro de la Comisión</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="text-center mb-5">
+  <button onclick="window.open('Reglamentopracticasppt.pdf', '_blank')" 
+          class="btn btn-primary px-4 py-2 shadow-sm rounded-pill">
+    <span class="material-icons align-middle">description</span>
+    <span class="align-middle">Ver Reglamento</span>
+  </button>
+</div>
+
+
+      <!-- ===================== ADMINISTRATIVOS ===================== -->
+<h4 id="administrativos" class="mt-5">🏛️ Administrativos</h4>
+<p class="text-secondary">Equipo administrativo de la escuela profesional.</p>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+
+  <!-- DIRECTOR DE ESCUELA -->
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <img src="imagenes/admin/director_escuela.jpg" class="card-img-top" alt="Director de Escuela">
+      <div class="card-body text-center">
+        <h5 class="card-title">Magíster Luis Catachura Ramiréz</h5>
+        <p class="text-muted">Director de Escuela</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTOR DE DEPARTAMENTO -->
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <img src="imagenes/admin/director_departamento.jpg" class="card-img-top" alt="Director de Departamento">
+      <div class="card-body text-center">
+        <h5 class="card-title">Doctor Gilberto Platero</h5>
+        <p class="text-muted">Director de Departamento</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECRETARIA -->
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <img src="imagenes/admin/secretaria.jpg" class="card-img-top" alt="Secretaria">
+      <div class="card-body text-center">
+        <h5 class="card-title">Leita</h5>
+        <p class="text-muted">Secretaria de Escuela</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

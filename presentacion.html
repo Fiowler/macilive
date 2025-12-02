@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEMC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+    <header id="menumaci"></header>
+
+<body class="bg-light">
+
+    <!-- Sección Presentación -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="fw-bold mb-4 text-primary">Presentación</h2>
+
+            <img src="imagenes/compus.jpg" class="img-fluid rounded shadow mb-4" alt="Campus UNJBG">
+
+            <p>La Escuela Profesional de Matemática, Computación e Informática (ESMA) de la UNJBG es un centro de excelencia académica dedicado a formar profesionales altamente capacitados en áreas clave de las ciencias exactas y la tecnología.</p>
+
+            <p>Ofrecemos programas innovadores que combinan teoría matemática con aplicaciones informáticas prácticas, enfocándonos en el desarrollo de habilidades analíticas, programación y resolución de problemas.</p>
+        </div>
+    </section>
+
+    <!-- Sección Historia -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="fw-bold mb-4 text-primary">Historia</h2>
+
+            <p>La UNJBG fue fundada en 1971, y la Escuela de Matemática, Computación e Informática ha evolucionado integrando matemáticas puras, computación e informática educativa.</p>
+
+            <p>En 2018 se actualizó el currículo incorporando programación avanzada y análisis de datos, en respuesta a las necesidades digitales actuales.</p>
+        </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="fw-bold mb-4 text-primary">Misión y Visión</h2>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 bg-white shadow rounded">
+                        <h3 class="text-secondary">Misión</h3>
+                        <p>Formar profesionales competentes en matemáticas, computación e informática, promoviendo la investigación, innovación y compromiso social.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 bg-white shadow rounded">
+                        <h3 class="text-secondary">Visión</h3>
+                        <p>Ser una escuela líder en formación científica y computacional, reconocida por su excelencia académica y aporte tecnológico al país.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Carreras -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="fw-bold mb-4 text-primary">Carreras y Plan de Estudios</h2>
+
+            <img src="imagenes/estudiantes.jpeg" class="img-fluid rounded shadow mb-4" alt="Estudiantes en clase">
+
+            <p>Ofrecemos la carrera de <strong>Licenciatura en Educación: Especialidad en Matemática, Computación e Informática</strong>, con una duración de 5 años.</p>
+
+            <ul class="list-group mb-4">
+                <li class="list-group-item">
+                    <strong>Plan de Estudios:</strong> Álgebra, Cálculo, Programación, Base de Datos, Didáctica de Matemáticas, entre otros. Total: 211 créditos.
+                </li>
+                <li class="list-group-item">
+                    <strong>Objetivos:</strong> Formar docentes y profesionales capaces de enseñar y aplicar matemáticas e informática.
+                </li>
+                <li class="list-group-item">
+                    <strong>Perfil del Egresado:</strong> Resolución de problemas, desarrollo de software y producción de investigación educativa.
+                </li>
+            </ul>
+
+            <p>Para más detalles, consulta la malla curricular oficial.</p>
+        </div>
+    </section>
+
+    
+
+    <!-- Menu Loader -->
+    <script>
+        fetch("menu.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("menumaci").innerHTML = data;
+            });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="py-4 bg-primary text-white text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 UNJBG - Escuela Profesional de Matemática, Computación e Informática</p>
+            <p class="mb-0">Contacto: yovanyuwu30@gmail.com | Tel: 9224148989| Tacna, Perú</p>
+        </div>
+    </footer>
+</body>
+</html>

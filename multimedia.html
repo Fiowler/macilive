@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEMC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Iconos -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<header id="menumaci"></header>
+
+<script>
+  fetch("menu.html")
+    .then(r => r.text())
+    .then(d => document.getElementById("menumaci").innerHTML = d);
+</script>
+
+<!-- ===================== SECCIÓN EVENTOS ===================== -->
+<section class="container py-5">
+
+  <h2 class="text-center mb-4 fw-bold">📸 Eventos - Escuela MACI</h2>
+  <p class="text-center text-muted mb-5">
+    Cada evento cuenta con su galería fotográfica y videos.
+  </p>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    <!-- EVENTO 4 -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="imagenes/eventos/evento1.jpg" class="card-img-top" alt="">
+        <div class="card-body">
+          <h5 class="fw-bold">Día Primaveral</h5>
+          <p class="text-muted small">📅 27 Setiembre 2024</p>
+          <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#evento2Moda4">
+            Ver galería
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    
+    <!-- EVENTO 1 -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="imagenes/eventos/evento1.jpg" class="card-img-top" alt="">
+        <div class="card-body">
+          <h5 class="fw-bold">MACI VIVE</h5>
+          <p class="text-muted small">📅 06 Noviembre 2024</p>
+          <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#evento1Modal">
+            Ver galería y videos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENTO 2 -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="imagenes/eventos/evento2.jpg" class="card-img-top" alt="">
+        <div class="card-body">
+          <h5 class="fw-bold">Colectiartes 2025</h5>
+          <p class="text-muted small">📅 7 - 12 Julio 2025</p>
+          <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#evento2Modal">
+            Ver galería y videos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENTO 3 -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="imagenes/eventos/evento3.jpg" class="card-img-top" alt="">
+        <div class="card-body">
+          <h5 class="fw-bold">Semana MACI</h5>
+          <p class="text-muted small">📅 27 - 28 Noviembre 2025</p>
+          <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#evento3Modal">
+            Ver galería
+          </button>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- MODAL COLECTIARTES -->
+<div class="modal fade" id="evento2Modal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Colectiartes 2025</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <h6 class="fw-bold mb-3">Galería Fotográfica</h6>
+
+       <div class="row g-3">
+        <div class="col-6 col-md-4">
+            <img src="eventos/Colectivartes/e31.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+          <div class="col-6 col-md-4">
+            <img src="eventos/Colectivartes/e32.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+          <div class="col-6 col-md-4">
+            <img src="eventos/Colectivartes/e33.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+        </div>
+
+         <h6 class="fw-bold mt-4 mb-3">Videos</h6>
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/xdKtUco213E" allowfullscreen></iframe>
+        </div>
+
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL MACI  VIVE -->
+<div class="modal fade" id="evento1Modal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">MACI VIVE</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <h6 class="fw-bold mb-3">Galería Fotográfica</h6>
+
+       <div class="row g-3">
+        <div class="col-6 col-md-4">
+            <img src="eventos/MACI VIVE/E21.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+        <div class="col-6 col-md-4">
+            <img src="eventos/MACI VIVE/E22.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+        <div class="col-6 col-md-4">
+            <img src="eventos/MACI VIVE/E23.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+        </div>
+
+         <h6 class="fw-bold mt-4 mb-3">Videos</h6>
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/E-8dJeBg7iI" allowfullscreen></iframe>
+        </div>
+
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<!-- MODAL DIA PRIMAVERAL -->
+<div class="modal fade" id="evento2Moda4" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Día Primaveral</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <h6 class="fw-bold mb-3">Galería Fotográfica</h6>
+
+       <div class="row g-3">
+        <div class="col-6 col-md-4">
+            <img src="eventos/Dia Primaveral/e41.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+        <div class="col-6 col-md-4">
+            <img src="eventos/Dia Primaveral/e42.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+        <div class="col-6 col-md-4">
+            <img src="eventos/Dia Primaveral/e43.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+        <div class="col-6 col-md-4">
+            <img src="eventos/Dia Primaveral/e44.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+        <div class="col-6 col-md-4">
+            <img src="eventos/Dia Primaveral/e45.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SEMANA MACI -->
+<div class="modal fade" id="evento3Modal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Semana MACI</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <h6 class="fw-bold mb-3">Galería Fotográfica</h6>
+
+       <div class="row g-3">
+        <div class="col-6 col-md-4">
+            <img src="eventos/SemanaMACI/e51.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+         <div class="col-6 col-md-4">
+            <img src="eventos/SemanaMACI/e52.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+       <div class="col-6 col-md-4">
+            <img src="eventos/SemanaMACI/e53.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+        <div class="col-6 col-md-4">
+            <img src="eventos/SemanaMACI/e54.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+         <div class="col-6 col-md-4">
+            <img src="eventos/SemanaMACI/e55.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+
+         <div class="col-6 col-md-4">
+            <img src="eventos/SemanaMACI/e56.jpg" class="img-fluid rounded shadow-sm galeria-img">
+        </div>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL GLOBAL PARA ZOOM -->
+<div class="modal fade" id="viewerModal" tabindex="-1">
+  <div class="modal-dialog modal-fullscreen viewer-backdrop">
+    <div class="modal-content viewer-backdrop">
+
+      <div class="viewer-container">
+        <div class="viewer-controls">
+          <button class="viewer-btn" id="zoomInBtn">+</button>
+          <button class="viewer-btn" id="zoomOutBtn">−</button>
+          <button class="viewer-btn" data-bs-dismiss="modal">✕</button>
+        </div>
+
+        <img id="viewerImg" class="viewer-img" src="">
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+  const viewerModal = new bootstrap.Modal(document.getElementById("viewerModal"));
+  const viewerImg = document.getElementById("viewerImg");
+
+  let scale = 1;
+  let posX = 0, posY = 0;
+  let startX = 0, startY = 0;
+  let dragging = false;
+
+  // ABRIR IMAGEN
+  document.querySelectorAll(".galeria-img").forEach(img => {
+    img.addEventListener("click", () => {
+      scale = 1;
+      posX = posY = 0;
+
+      viewerImg.src = img.src;
+      viewerImg.style.transform = "translate(0px,0px) scale(1)";
+
+      viewerModal.show();
+    });
+  });
+
+  // ZOOM IN
+  document.getElementById("zoomInBtn").onclick = () => {
+    scale += 0.25;
+    updateTransform();
+  };
+
+  // ZOOM OUT
+  document.getElementById("zoomOutBtn").onclick = () => {
+    if (scale > 0.5) scale -= 0.25;
+    updateTransform();
+  };
+
+  // Scroll zoom (igual a Google Fotos)
+  viewerImg.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    scale += (e.deltaY < 0 ? 0.15 : -0.15);
+    if (scale < 0.5) scale = 0.5;
+    updateTransform();
+  });
+
+  // Iniciar PAN
+  viewerImg.addEventListener("mousedown", (e) => {
+    dragging = true;
+    viewerImg.style.cursor = "grabbing";
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+  });
+
+  // Mover PAN
+  viewerImg.addEventListener("mousemove", (e) => {
+    if (!dragging) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    updateTransform();
+  });
+
+  // Soltar PAN
+  viewerImg.addEventListener("mouseup", () => {
+    dragging = false;
+    viewerImg.style.cursor = "grab";
+  });
+
+  viewerImg.addEventListener("mouseleave", () => dragging = false);
+
+  function updateTransform() {
+    viewerImg.style.transform =
+      `translate(${posX}px, ${posY}px) scale(${scale})`;
+  }
+</script>
+
+
+
+
+  </div>
+</section>

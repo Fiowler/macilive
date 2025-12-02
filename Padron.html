@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEMC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header id="menumaci"></header>
+
+
+<!-- MODAL PÁGINA 1 -->
+<div class="modal fade modal-brillo" id="modalPag1" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content fondo-transparente">
+
+      <button type="button" class="btn-close btn-close-white position-absolute end-0 m-3"
+              data-bs-dismiss="modal"></button>
+
+      <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0001.jpg" class="img-fluid">
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PÁGINA 2 -->
+<div class="modal fade modal-brillo" id="modalPag2" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content fondo-transparente">
+
+      <button type="button" class="btn-close btn-close-white position-absolute end-0 m-3"
+              data-bs-dismiss="modal"></button>
+
+      <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0002.jpg" class="img-fluid">
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PÁGINA 3 -->
+<div class="modal fade modal-brillo" id="modalPag3" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content fondo-transparente">
+
+      <button type="button" class="btn-close btn-close-white position-absolute end-0 m-3"
+              data-bs-dismiss="modal"></button>
+
+      <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0003.jpg" class="img-fluid">
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PÁGINA 4 -->
+<div class="modal fade modal-brillo" id="modalPag4" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content fondo-transparente">
+
+      <button type="button" class="btn-close btn-close-white position-absolute end-0 m-3"
+              data-bs-dismiss="modal"></button>
+
+      <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0004.jpg" class="img-fluid">
+    </div>
+  </div>
+</div>
+
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- MENÚ LATERAL IZQUIERDO -->
+    <div class="col-md-3 bg-light sidebar p-3">
+      <h5 class="fw-bold mb-3">Páginas del padrón</h5>
+
+      <div class="list-group">
+        <a href="#pag1" class="list-group-item list-group-item-action">Página 1</a>
+        <a href="#pag2" class="list-group-item list-group-item-action">Página 2</a>
+        <a href="#pag3" class="list-group-item list-group-item-action">Página 3</a>
+        <a href="#pag4" class="list-group-item list-group-item-action">Página 4</a>
+      </div>
+    </div>
+
+    <!-- VISOR DE IMÁGENES A LA DERECHA -->
+    <div class="col-md-9 visor" data-bs-spy="scroll" data-bs-target=".list-group" tabindex="0">
+
+  <h5 id="pag1">Página 1</h5>
+  <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0001.jpg" 
+       data-bs-toggle="modal" data-bs-target="#modalPag1">
+
+  <h5 id="pag2">Página 2</h5>
+  <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0002.jpg" 
+       data-bs-toggle="modal" data-bs-target="#modalPag2">
+
+  <h5 id="pag3">Página 3</h5>
+  <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0003.jpg"
+       data-bs-toggle="modal" data-bs-target="#modalPag3">
+
+  <h5 id="pag4">Página 4</h5>
+  <img src="Padrondeestudiantes/Padronimg/PADRON DE ESTUDIANTES_page-0004.jpg"
+       data-bs-toggle="modal" data-bs-target="#modalPag4">
+
+</div>
+
+  </div>
+</div>
+
+<script>
+  fetch("menu.html")
+    .then(r => r.text())
+    .then(d => document.getElementById("menumaci").innerHTML = d);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
